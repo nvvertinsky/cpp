@@ -25,6 +25,7 @@ cmake          # Создают makefile. Путь: /opt/homebrew/bin/cmake
 cd build       # Переход в папку сборки
 cmake ..       # Читает CMakeLists.txt и подготавливает всё необходимое для последующей компиляции программы (Makefile итд)
 make           # Читает Makefile и вызывает компилятор
+make install   # Копирует файлы в /usr/local/ (например бинарники в /usr/local/bin)
 ```
 
 ## 5. Сборка на Windows (в x64 Native Tools Command Prompt for VS 2022)
@@ -110,7 +111,8 @@ set(PostgreSQL_ADDITIONAL_VERSIONS "18")            # Добавить в cmake_
 mkdir build                                         #
 cd build                                            #
 cmake .. -DCMAKE_DISABLE_FIND_PACKAGE_OpenSSL=TRUE  # Не поддерживает пока что openssl4 
-make && make install                                #
+make                                                # Компиляция
+sudo make install                                   # Копирует файлы в /usr/local/ (например бинарники в /usr/local/bin)
 ```
 
 
@@ -124,6 +126,6 @@ tar -xzf libsodium-1.0.22-stable.tar.gz
 cd libsodium-1.0.22-stable
 ./configure
 make
-sudo make install
+sudo make install                                                        # Копирует файлы в /usr/local/ (например бинарники в /usr/local/bin)
 sudo ldconfig
 ```
