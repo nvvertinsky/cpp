@@ -112,3 +112,18 @@ cd build                                            #
 cmake .. -DCMAKE_DISABLE_FIND_PACKAGE_OpenSSL=TRUE  # Не поддерживает пока что openssl4 
 make && make install                                #
 ```
+
+
+## 14. Установка libsodium
+```
+sudo apt update
+sudo apt install wget
+cd ~
+wget https://download.libsodium.org/libsodium/releases/libsodium-1.0.22-stable.tar.gz
+tar -xzf libsodium-1.0.22-stable.tar.gz
+cd libsodium-1.0.22-stable
+./configure
+make
+sudo make install
+sudo ldconfig
+```
