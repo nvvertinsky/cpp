@@ -129,3 +129,32 @@ make
 sudo make install                                                        # Копирует файлы в /usr/local/ (например бинарники в /usr/local/bin)
 sudo ldconfig
 ```
+
+## 15. Создание службы для сервера
+```
+sudo nano /etc/systemd/system/server.service
+```
+```
+[Unit]
+Description=Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/home/username/project/build/myapp
+WorkingDirectory=/home/username/project/build
+User=appuser
+Group=appuser
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+```
+```
+sudo systemctl daemon-reload          # Перезагрузить конфигурацию systemd, чтобы он увидел новый файл
+sudo systemctl start myapp
+sudo systemctl status myapp
+sudo systemctl enable myapp           # Включить автозапуск при загрузке системы
+```
